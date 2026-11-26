@@ -37,14 +37,16 @@ export const supabaseBackend: Backend | null = supabase && {
     await supabase.auth.signOut()
   },
   async load() {
-    const [plans, readings, settings] = await Promise.all([
+    const [plans, readings, letters, settings] = await Promise.all([
       supabase.from('plans').select('*').order('created_at'),
       supabase.from('readings').select('*').order('read_at'),
+      supabase.from('letters').select('*').order('created_at'),
       supabase.from('couple_settings').select('key, value'),
     ])
     return {
       plans: check(plans),
       readings: check(readings),
+      letters: check(letters),
       settings: Object.fromEntries(check(settings).filter((r: { value: string | null }) => r.value).map((r: { key: string; value: string }) => [r.key, r.value])),
     }
   },
@@ -76,6 +78,7 @@ export const supabaseBackend: Backend | null = supabase && {
       .channel('devocional-sync')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'plans' }, onChange)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'readings' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'letters' }, onChange)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'couple_settings' }, onChange)
       .subscribe()
     // Ao voltar pro app (iPhone suspende a aba), recarrega pra garantir.

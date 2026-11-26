@@ -7,7 +7,7 @@ self.addEventListener('push', (event) => {
     data = { body: event.data && event.data.text() }
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "Mozi's Devocional", {
+    self.registration.showNotification(data.title || "Nosso Jardim", {
       body: data.body || '',
       icon: '/icon-192.png',
       badge: '/icon-192.png',

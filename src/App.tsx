@@ -16,6 +16,7 @@ import { PlanScreen } from './screens/PlanScreen'
 import { NewPlan } from './screens/NewPlan'
 import { GoalsScreen } from './screens/GoalsScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
+import { LettersScreen } from './screens/LettersScreen'
 
 type Gate = { step: 'loading' } | { step: 'login' } | { step: 'pick' } | { step: 'offline' } | { step: 'ready'; me: ProfileId }
 
@@ -63,7 +64,7 @@ export default function App() {
 
   // Cor do app = cor de quem está usando
   useEffect(() => {
-    document.documentElement.style.setProperty('--me', gate.step === 'ready' ? PROFILES[gate.me].color : '#8b5cf6')
+    document.documentElement.style.setProperty('--me', gate.step === 'ready' ? PROFILES[gate.me].color : '#b79ae6')
   }, [gate])
 
   if (gate.step === 'loading') return <div className="center-screen"><div className="spinner" /></div>
@@ -97,6 +98,8 @@ function Router() {
       return <NewPlan />
     case 'goals':
       return <GoalsScreen />
+    case 'letters':
+      return <LettersScreen />
     case 'settings':
       return <SettingsScreen />
     default:

@@ -93,3 +93,23 @@ create policy "casal: push" on public.push_subscriptions for all to authenticate
 
 -- Sincronização em tempo real entre os celulares
 alter publication supabase_realtime add table public.plans, public.readings, public.couple_settings;
+
+-- 🌱 "O que ficou no coração" de cada leitura
+alter table public.readings add column if not exists note text check (note is null or char_length(note) <= 280);
+
+-- 💌 Cartinhas seladas: só abrem quando os dois completam X dias lendo juntos
+create table if not exists public.letters (
+  id uuid primary key default gen_random_uuid(),
+  from_profile text not null check (from_profile in ('anna', 'vini')),
+  to_profile text not null check (to_profile in ('anna', 'vini')),
+  text text not null check (char_length(text) between 1 and 2000),
+  unlock_days int not null check (unlock_days >= 1),
+  opened_at timestamptz,
+  created_at timestamptz not null default now()
+);
+alter table public.letters enable row level security;
+-- Os dois têm acesso no banco; o app só mostra o texto pra quem recebe quando a carta abre
+drop policy if exists "casal: cartas" on public.letters;
+create policy "casal: cartas" on public.letters for all to authenticated
+  using (public.my_profile() is not null) with check (public.my_profile() is not null);
+alter publication supabase_realtime add table public.letters;

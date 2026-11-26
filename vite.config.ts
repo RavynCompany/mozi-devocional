@@ -21,12 +21,12 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: "Mozi's Devocional",
-        short_name: 'Devocional',
-        description: 'Gatinha & Ratinho lendo a Bíblia juntos',
+        name: 'Nosso Jardim',
+        short_name: 'Nosso Jardim',
+        description: 'O devocional da Gatinha e do Ratinho: cada dia lendo juntos, uma flor nasce',
         lang: 'pt-BR',
-        theme_color: '#0f0c14',
-        background_color: '#0f0c14',
+        theme_color: '#fbf5ec',
+        background_color: '#fbf5ec',
         display: 'standalone',
         orientation: 'portrait',
         icons: [

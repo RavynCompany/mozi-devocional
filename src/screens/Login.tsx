@@ -23,12 +23,12 @@ export function Login() {
   return (
     <div className="center-screen">
       <div className="duo">
-        <Avatar who="anna" size={84} mood="paz" bible />
+        <Avatar who="anna" size={84} mood="feliz" garden />
         <span className="heart">♥</span>
-        <Avatar who="vini" size={84} mood="paz" bible />
+        <Avatar who="vini" size={84} mood="feliz" garden />
       </div>
-      <h1 className="brand">Mozi's Devocional</h1>
-      <p className="muted">Gatinha & Ratinho na Palavra, todo dia juntinhos 📖</p>
+      <h1 className="brand">Nosso <em>Jardim</em></h1>
+      <p className="hand" style={{ color: 'var(--sage-d)' }}>cada dia que lemos juntos, nasce uma flor 🌸</p>
 
       <form className="card form" onSubmit={submit}>
         <input type="email" placeholder="e-mail" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />

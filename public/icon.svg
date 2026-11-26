@@ -1,24 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2a1f3d"/>
-      <stop offset="1" stop-color="#14101c"/>
-    </linearGradient>
-    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#c084fc"/>
-      <stop offset="1" stop-color="#60a5fa"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd9d3"/>
+      <stop offset="1" stop-color="#fdf1e0"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <circle cx="256" cy="150" r="110" fill="#fbbf24" opacity=".14"/>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="400" cy="112" r="46" fill="#ffe7a3"/>
+  <path d="M0 360 Q130 300 256 340 T512 330 V512 H0 Z" fill="#c4e0b3"/>
+  <path d="M0 400 Q150 360 300 392 T512 384 V512 H0 Z" fill="#a9d397"/>
   <!-- livro aberto -->
-  <path d="M256 190 C206 160 140 158 92 172 V372 C140 358 206 360 256 392 Z" fill="#f5f2ff"/>
-  <path d="M256 190 C306 160 372 158 420 172 V372 C372 358 306 360 256 392 Z" fill="#e9e4fb"/>
-  <path d="M256 190 V392" stroke="url(#pg)" stroke-width="10" stroke-linecap="round"/>
-  <path d="M122 220 C160 212 200 216 230 230 M122 262 C160 254 200 258 230 272 M122 304 C160 296 200 300 230 314" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" fill="none"/>
-  <path d="M390 220 C352 212 312 216 282 230 M390 262 C352 254 312 258 282 272 M390 304 C352 296 312 300 282 314" stroke="#bfdbfe" stroke-width="9" stroke-linecap="round" fill="none"/>
-  <!-- coração em cima -->
-  <path d="M256 150 C218 118 186 92 214 66 C232 50 250 62 256 76 C262 62 280 50 298 66 C326 92 294 118 256 150 Z" fill="url(#pg)"/>
-  <!-- fitinha marcador -->
-  <path d="M256 392 L256 446 L270 432 L284 446 L284 384" fill="#f472b6"/>
+  <path d="M256 330 C214 306 160 304 118 316 V430 C160 418 214 420 256 446 Z" fill="#fffdf7"/>
+  <path d="M256 330 C298 306 352 304 394 316 V430 C352 418 298 420 256 446 Z" fill="#f6eee2"/>
+  <path d="M256 330 V446" stroke="#e5d6c2" stroke-width="5"/>
+  <!-- broto saindo do livro -->
+  <path d="M256 332 C252 280 262 236 256 190" stroke="#6f9a6a" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M254 262 C204 252 182 210 196 186 C236 190 258 226 254 262 Z" fill="#8dbb7f"/>
+  <path d="M258 226 C300 214 328 178 318 150 C280 156 254 190 258 226 Z" fill="#9cc78e"/>
+  <!-- flor -->
+  <g transform="translate(256 168)">
+    <ellipse cx="0" cy="-30" rx="18" ry="30" fill="#f4a9bb"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="30" fill="#f4a9bb" transform="rotate(72)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="30" fill="#f4a9bb" transform="rotate(144)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="30" fill="#f4a9bb" transform="rotate(216)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="30" fill="#f4a9bb" transform="rotate(288)"/>
+    <circle r="17" fill="#f6c453"/>
+  </g>
 </svg>

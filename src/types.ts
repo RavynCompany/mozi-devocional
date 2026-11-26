@@ -31,6 +31,19 @@ export interface Reading {
   /** Quem marcou (às vezes um marca pelo outro) */
   marked_by: ProfileId
   read_at: string
+  /** 🌱 "O que ficou no coração" (opcional) */
+  note?: string | null
+}
+
+/** 💌 Cartinha selada: só abre quando os dois completarem X dias lendo juntos */
+export interface Letter {
+  id: string
+  from_profile: ProfileId
+  to_profile: ProfileId
+  text: string
+  unlock_days: number
+  opened_at: string | null
+  created_at: string
 }
 
 /** Configurações do casal (chave → valor) */
@@ -40,11 +53,13 @@ export type Settings = Partial<Record<SettingKey, string>>
 export interface Snapshot {
   plans: Plan[]
   readings: Reading[]
+  letters: Letter[]
   settings: Settings
 }
 
 export interface Tables {
   plans: Plan
   readings: Reading
+  letters: Letter
 }
 export type TableName = keyof Tables

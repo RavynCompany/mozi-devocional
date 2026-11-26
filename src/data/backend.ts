@@ -4,7 +4,7 @@ import { supabaseBackend } from './supabase'
 import { createOfflineBackend, type SyncStatus } from './offline'
 
 /** O que mandar de notificação pro mozi */
-export type NotifyKind = 'read' | 'plan'
+export type NotifyKind = 'read' | 'plan' | 'letter' | 'note'
 
 /**
  * Tudo que o app precisa do "banco". Existem duas implementações:

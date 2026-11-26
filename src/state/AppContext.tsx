@@ -5,7 +5,7 @@ import { fmtReading } from '../lib/bible'
 import { todayKey } from '../lib/dates'
 import { activePlan, readOn } from '../lib/progress'
 import { PROFILES } from '../profiles'
-import type { Plan, ProfileId, SettingKey, Snapshot } from '../types'
+import type { Letter, Plan, ProfileId, SettingKey, Snapshot } from '../types'
 
 interface Ctx {
   me: ProfileId
@@ -17,7 +17,14 @@ interface Ctx {
   /** Os dois acabaram de completar a leitura de hoje (mostra a comemoração) */
   celebrate: boolean
   dismissCelebrate(): void
-  toggleRead(dayIndex: number, who: ProfileId): Promise<void>
+  /** Marca/desmarca; devolve o id da leitura criada (pra escrever o "ficou no coração") */
+  toggleRead(dayIndex: number, who: ProfileId): Promise<string | null>
+  saveNote(readingId: string, note: string): Promise<void>
+  writeLetter(text: string, unlockDays: number): Promise<void>
+  openLetter(id: string): Promise<void>
+  deleteLetter(id: string): Promise<void>
+  /** Segura a comemoração enquanto uma janelinha está aberta */
+  setHold(v: boolean): void
   startPlan(p: Omit<Plan, 'id' | 'created_at' | 'active' | 'finished_at' | 'created_by'>): Promise<void>
   finishPlan(id: string): Promise<void>
   stopPlan(id: string): Promise<void>
@@ -28,7 +35,7 @@ interface Ctx {
 }
 
 const AppCtx = createContext<Ctx | null>(null)
-const empty: Snapshot = { plans: [], readings: [], settings: {} }
+const empty: Snapshot = { plans: [], readings: [], letters: [], settings: {} }
 const CELEBRATED = 'mozi-devocional:celebrated'
 
 export function AppProvider({ me, onLogout, children }: { me: ProfileId; onLogout: () => void; children: ReactNode }) {
@@ -37,6 +44,7 @@ export function AppProvider({ me, onLogout, children }: { me: ProfileId; onLogou
   const [error, setError] = useState<string | null>(null)
   const [sync, setSync] = useState<SyncStatus | null>(null)
   const [celebrate, setCelebrate] = useState(false)
+  const [hold, setHold] = useState(false)
   const loadingRef = useRef(false)
 
   const reload = useCallback(async () => {
@@ -89,14 +97,17 @@ export function AppProvider({ me, onLogout, children }: { me: ProfileId; onLogou
       error,
       plan,
       sync,
-      celebrate,
+      celebrate: celebrate && !hold,
+      setHold,
       dismissCelebrate: () => setCelebrate(false),
       async toggleRead(dayIndex, who) {
-        if (!plan) return
+        if (!plan) return null
         const existing = snap.readings.find((r) => r.plan_id === plan.id && r.day_index === dayIndex && r.profile_id === who)
         if (existing) {
           local((s) => ({ ...s, readings: s.readings.filter((r) => r.id !== existing.id) }))
           await backend.remove('readings', existing.id)
+          await reload()
+          return null
         } else {
           const row = { id: crypto.randomUUID(), plan_id: plan.id, day_index: dayIndex, profile_id: who, marked_by: me, read_at: new Date().toISOString() }
           local((s) => ({ ...s, readings: [...s.readings, row] }))
@@ -104,8 +115,33 @@ export function AppProvider({ me, onLogout, children }: { me: ProfileId; onLogou
           const ref = fmtReading(plan.days[dayIndex] ?? [])
           const nick = PROFILES[who].nickname
           // Avisa o mozi só na primeira leitura do dia
-          if (who === me && !readOn(snap.readings, me)) await backend.notifyPartner('read', `${who === 'anna' ? 'A' : 'O'} ${nick} leu ${ref} 🙏`)
+          if (who === me && !readOn(snap.readings, me)) await backend.notifyPartner('read', `${who === 'anna' ? 'A' : 'O'} ${nick} leu ${ref} e plantou uma semente 🌱`)
+          await reload()
+          return row.id
         }
+      },
+      async saveNote(readingId, note) {
+        const text = note.trim().slice(0, 280) || null
+        local((s) => ({ ...s, readings: s.readings.map((r) => (r.id === readingId ? { ...r, note: text } : r)) }))
+        await backend.update('readings', readingId, { note: text })
+        if (text) await backend.notifyPartner('note', text)
+        await reload()
+      },
+      async writeLetter(text, unlockDays) {
+        const row: Letter = { id: crypto.randomUUID(), from_profile: me, to_profile: me === 'anna' ? 'vini' : 'anna', text: text.trim(), unlock_days: unlockDays, opened_at: null, created_at: new Date().toISOString() }
+        local((s) => ({ ...s, letters: [...s.letters, row] }))
+        await backend.insert('letters', row)
+        await backend.notifyPartner('letter', `Abre quando vocês completarem ${unlockDays} dias lendo juntos`)
+        await reload()
+      },
+      async openLetter(id) {
+        local((s) => ({ ...s, letters: s.letters.map((l) => (l.id === id ? { ...l, opened_at: new Date().toISOString() } : l)) }))
+        await backend.update('letters', id, { opened_at: new Date().toISOString() })
+        await reload()
+      },
+      async deleteLetter(id) {
+        local((s) => ({ ...s, letters: s.letters.filter((l) => l.id !== id) }))
+        await backend.remove('letters', id)
         await reload()
       },
       async startPlan(p) {
@@ -140,7 +176,7 @@ export function AppProvider({ me, onLogout, children }: { me: ProfileId; onLogou
       },
       logout: onLogout,
     }),
-    [me, snap, loading, error, plan, sync, celebrate, reload, onLogout],
+    [me, snap, loading, error, plan, sync, celebrate, hold, reload, onLogout],
   )
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>

@@ -1,8 +1,8 @@
 import type { Profile, ProfileId } from './types'
 
 export const PROFILES: Record<ProfileId, Profile> = {
-  anna: { id: 'anna', name: 'Anna', nickname: 'Gatinha', color: '#a855f7' },
-  vini: { id: 'vini', name: 'Vini', nickname: 'Ratinho', color: '#3b82f6' },
+  anna: { id: 'anna', name: 'Anna', nickname: 'Gatinha', color: '#b79ae6' },
+  vini: { id: 'vini', name: 'Vini', nickname: 'Ratinho', color: '#8fb8e8' },
 }
 
 export const other = (id: ProfileId): ProfileId => (id === 'anna' ? 'vini' : 'anna')

@@ -6,6 +6,7 @@ export type Route =
   | { name: 'new-plan' }
   | { name: 'day'; index: number }
   | { name: 'goals' }
+  | { name: 'letters' }
   | { name: 'settings' }
 
 function parse(hash: string): Route {
@@ -13,7 +14,8 @@ function parse(hash: string): Route {
   if (a === 'plano' && b === 'novo') return { name: 'new-plan' }
   if (a === 'plano') return { name: 'plan' }
   if (a === 'dia' && b && /^\d+$/.test(b)) return { name: 'day', index: Number(b) }
-  if (a === 'metas') return { name: 'goals' }
+  if (a === 'estacoes' || a === 'metas') return { name: 'goals' }
+  if (a === 'cartinhas') return { name: 'letters' }
   if (a === 'ajustes') return { name: 'settings' }
   return { name: 'home' }
 }

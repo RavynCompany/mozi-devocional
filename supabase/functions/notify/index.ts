@@ -1,6 +1,8 @@
 // 🔔 Notificações do Mozi's Devocional
 // - { action: 'read', text } (usuário logado): avisa o mozi que você terminou a leitura
 // - { action: 'plan', text } (usuário logado): avisa que tem plano novo
+// - { action: 'note', text } (usuário logado): o mozi escreveu o que ficou no coração
+// - { action: 'letter', text } (usuário logado): chegou cartinha selada
 // - { action: 'test' } (usuário logado): manda uma notificação de teste pra você
 // - { action: 'reminder' } (agendamento de hora em hora, header x-cron-secret):
 //   no horário escolhido, lembra quem ainda não leu hoje
@@ -89,7 +91,7 @@ Deno.serve(async (req) => {
       const { count: already } = await admin.from('push_log').select('id', { count: 'exact', head: true }).eq('profile_id', who).eq('kind', 'lembrete').gte('created_at', since)
       if (already) continue
       const list = REMINDER[who]
-      sent += await pushTo(who, { title: 'Leitura de hoje 📖', body: list[dayOfYear % list.length], url: '/' }, 'lembrete')
+      sent += await pushTo(who, { title: 'O jardim tá esperando 🌷', body: list[dayOfYear % list.length], url: '/' }, 'lembrete')
     }
     return json({ sent })
   }
@@ -98,18 +100,19 @@ Deno.serve(async (req) => {
   if (!from) return json({ error: 'não autorizado' }, 401)
 
   if (body.action === 'test') {
-    const sent = await pushTo(from, { title: "Mozi's Devocional 🔔", body: 'Notificação funcionando! 🙏', url: '/' }, 'teste')
+    const sent = await pushTo(from, { title: 'Nosso Jardim 🔔', body: 'Notificação funcionando! 🙏', url: '/' }, 'teste')
     return json({ sent })
   }
 
-  if (body.action === 'read' || body.action === 'plan') {
-    const to = other(from)
+  const PAYLOADS: Record<string, (text: string) => { title: string; body: string; url: string }> = {
+    read: (t) => ({ title: from === 'anna' ? '🌱 A Gatinha leu hoje' : '🌱 O Ratinho leu hoje', body: t || 'Leitura feita 🙏', url: '/' }),
+    plan: (t) => ({ title: '📖 Plano novo no jardim', body: t || 'Tem plano de leitura novo!', url: '/#/plano' }),
+    note: (t) => ({ title: from === 'anna' ? '🌸 O que ficou no coração da Gatinha' : '🌸 O que ficou no coração do Ratinho', body: `“${t}”`, url: '/' }),
+    letter: (t) => ({ title: from === 'anna' ? '💌 A Gatinha te mandou uma cartinha selada' : '💌 O Ratinho te mandou uma cartinha selada', body: t || 'Só abre quando chegar o dia 😉', url: '/#/cartinhas' }),
+  }
+  if (PAYLOADS[body.action]) {
     const text = String(body.text ?? '').slice(0, 200)
-    const payload =
-      body.action === 'read'
-        ? { title: from === 'anna' ? '💜 A Gatinha leu hoje' : '💙 O Ratinho leu hoje', body: text || 'Leitura feita 🙏', url: '/' }
-        : { title: '📖 Plano novo', body: text || 'Tem plano de leitura novo no app!', url: '/#/plano' }
-    const sent = await pushTo(to, payload, body.action === 'read' ? 'leu' : 'plano')
+    const sent = await pushTo(other(from), PAYLOADS[body.action](text), body.action)
     return json({ ok: true, sent })
   }
 

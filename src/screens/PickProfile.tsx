@@ -30,7 +30,7 @@ export function PickProfile({ onPicked }: { onPicked: (me: ProfileId) => void })
           const disabled = taken.includes(id)
           return (
             <button key={id} className="pick" style={{ '--c': p.color } as React.CSSProperties} disabled={disabled} onClick={() => pick(id)}>
-              <Avatar who={id} size={96} mood="feliz" />
+              <Avatar who={id} size={96} mood="feliz" garden />
               <strong>{p.nickname}</strong>
               <span className="muted small">{disabled ? 'já tem dono 💍' : p.name}</span>
             </button>

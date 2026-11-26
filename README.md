@@ -1,6 +1,6 @@
-# Mozi's Devocional 🐱📖🐭
+# Nosso Jardim 🐱🌸🐭
 
-App da Gatinha (Anna) e do Ratinho (Vini) para lerem a Bíblia juntos: um plano de leitura em comum, cada um marca quando leu e os dois conquistam metas **juntos**, sem placar.
+O devocional da Gatinha (Anna) e do Ratinho (Vini): um plano de leitura bíblica em comum, e **um jardim que cresce** com as leituras dos dois. Sem placar, só juntos.
 
 O app mostra só a referência (ex.: *João 3*); a leitura é na Bíblia de vocês.
 
@@ -8,7 +8,10 @@ O app mostra só a referência (ex.: *João 3*); a leitura é na Bíblia de voc�
 
 - **Planos de leitura:** Bíblia em 1 ano (AT + NT, ou em ordem), Novo Testamento, Evangelhos, Salmos, Provérbios em 1 mês, ou um livro por vez, escolhendo quantos capítulos por dia.
 - **Leitura de hoje:** cada um segue do ponto em que parou. Perder um dia não acumula.
-- **Os dois:** quem já leu hoje, sequência de dias seguidos juntos, metas (3, 7, 30, 100, 365 dias…) e comemoração quando os dois leem no mesmo dia 🎉
+- **O jardim:** cada dia em que os dois leem nasce uma flor (margarida, tulipa, lavanda, rosinha, girassol, campânula); se só um leu, nasce um brotinho. Nada murcha se perderem um dia. O céu acompanha a hora (amanhecer, dia, pôr do sol, noite estrelada).
+- **A árvore (Salmo 1):** cresce com os dias lendo juntos: semente → broto → mudinha → arvorezinha → árvore → florida → com frutos → frondosa com passarinhos.
+- **O que ficou no coração:** depois de ler, uma frase opcional que fica guardada na flor do dia. Toque numa flor pra ler.
+- **Cartinhas seladas 💌:** um escreve pro outro, e a carta só abre quando os dois completarem X dias lendo juntos.
 - **Notificações:** "a Gatinha leu hoje 🙏", plano novo e lembrete diário no horário escolhido (só para quem ainda não leu).
 - **Funciona sem internet:** marca a leitura offline e sincroniza quando o sinal volta.
 
@@ -43,10 +46,11 @@ Segredos da função no Supabase: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON
 
 | Pasta | O que tem |
 |---|---|
-| `src/screens` | Home, Dia, Plano, Novo plano, Metas, Ajustes, Login, Escolher perfil |
+| `src/screens` | Home (jardim), Dia, Plano, Novo plano, Estações, Cartinhas, Ajustes, Login, Escolher perfil |
 | `src/lib/bible.ts` | Os 66 livros e o número de capítulos |
 | `src/lib/plans.ts` | Modelos de plano e como os capítulos são divididos por dia |
-| `src/lib/progress.ts` · `goals.ts` | Sequência juntos, progresso e metas |
+| `src/lib/progress.ts` · `garden.ts` | Sequência juntos, flores, estações da árvore e céu |
+| `src/components/Garden.tsx` · `Flower.tsx` · `Tree.tsx` | O jardim desenhado em SVG |
 | `src/data` | Supabase (sincronizado), modo offline e modo demo |
 | `src/components/Avatar.tsx` | Gatinha e Ratinho em SVG (com bibliazinha 📖) |
 

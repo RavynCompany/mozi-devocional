@@ -5,7 +5,7 @@ import { applyOp, type Op } from './ops'
 /** 🧪 Modo demo: tudo fica só neste aparelho */
 const KEY = 'mozi-devocional:demo'
 const ME = 'mozi-devocional:demo-me'
-const empty: Snapshot = { plans: [], readings: [], settings: {} }
+const empty: Snapshot = { plans: [], readings: [], letters: [], settings: {} }
 
 const read = (): Snapshot => {
   try {
