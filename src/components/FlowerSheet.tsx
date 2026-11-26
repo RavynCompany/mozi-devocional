@@ -7,6 +7,7 @@ import type { ProfileId } from '../types'
 import { Avatar } from './Avatar'
 import { Flower, Sprout } from './Flower'
 import { Sheet } from './Sheet'
+import { dayTheme } from './ThemeTag'
 
 const NAMES: Record<string, string> = { margarida: 'Margarida', tulipa: 'Tulipa', lavanda: 'Lavanda', rosa: 'Rosinha', girassol: 'Girassol', campanula: 'Campânula' }
 
@@ -40,6 +41,7 @@ export function FlowerSheet({ date, onClose }: { date: string; onClose: () => vo
           const plan = snap.plans.find((p) => p.id === rs[0].plan_id)
           const refs = rs.map((r) => (plan ? fmtReading(plan.days[r.day_index] ?? []) : '')).filter(Boolean).join(' · ')
           const notes = rs.map((r) => r.note).filter(Boolean)
+          const th = plan ? dayTheme(plan, rs[0].day_index) : null
           return (
             <div key={who} className="note-card" style={{ '--c': PROFILES[who].color } as React.CSSProperties}>
               <div className="row">
@@ -47,6 +49,7 @@ export function FlowerSheet({ date, onClose }: { date: string; onClose: () => vo
                 <strong>{PROFILES[who].nickname}</strong>
                 <span className="muted small">leu {refs}</span>
               </div>
+              {th && <span className="muted small">{th.theme.emoji} {th.theme.name} · {th.title}</span>}
               {notes.length ? notes.map((n, i) => <span key={i} className="hand">“{n}”</span>) : <span className="muted small">sem anotação nesse dia</span>}
             </div>
           )

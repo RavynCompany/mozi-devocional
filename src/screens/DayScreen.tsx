@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Avatar } from '../components/Avatar'
 import { NoteSheet } from '../components/NoteSheet'
 import { TopBar } from '../components/ui'
-import { BOOK, chapterCount, fmtPassage } from '../lib/bible'
+import { BOOK, fmtPassage, sizeLabel } from '../lib/bible'
+import { Ask, dayTheme, ThemeTag } from '../components/ThemeTag'
 import { go } from '../lib/router'
 import { PROFILES } from '../profiles'
 import { useApp } from '../state/AppContext'
@@ -19,7 +20,6 @@ export function DayScreen({ index }: { index: number }) {
     )
   }
   const day = plan.days[index]
-  const n = chapterCount(day)
   const reading = (who: ProfileId) => snap.readings.find((r) => r.plan_id === plan.id && r.day_index === index && r.profile_id === who)
 
   function toggle(who: ProfileId) {
@@ -35,7 +35,9 @@ export function DayScreen({ index }: { index: number }) {
       <TopBar title={`Dia ${index + 1}`} subtitle={plan.name} backTo="/" />
 
       <section className="bookmark">
-        <span className="eyebrow">Leitura · {n} capítulo{n > 1 ? 's' : ''}</span>
+        <span className="eyebrow">Leitura · {sizeLabel(day)}</span>
+        <ThemeTag plan={plan} index={index} />
+        {dayTheme(plan, index) && <h3 className="day-title">{dayTheme(plan, index)!.title}</h3>}
         <div className="passages">
           {day.map((p) => (
             <div key={p.join('-')} className="passage">
@@ -45,6 +47,7 @@ export function DayScreen({ index }: { index: number }) {
           ))}
         </div>
         <p className="muted small">Abra na sua Bíblia, leiam com calma e conversem sobre o que Deus falou. Quando terminar, toque no seu nome e plante a semente do dia 🌱</p>
+        <Ask plan={plan} index={index} />
       </section>
 
       <section className="checks">

@@ -6,7 +6,8 @@ O app mostra só a referência (ex.: *João 3*); a leitura é na Bíblia de voc�
 
 ## O que tem
 
-- **Planos de leitura:** Bíblia em 1 ano (AT + NT, ou em ordem), Novo Testamento, Evangelhos, Salmos, Provérbios em 1 mês, ou um livro por vez, escolhendo quantos capítulos por dia.
+- **Jornada de temas 🌈:** 15 temas (Oração, Sabedoria, Obediência, Fé, Amor, Perdão, Gratidão, Esperança, Confiança, Humildade, Nós dois, Espírito Santo, Graça, A Palavra, Perseverança), 7 leituras cada, com trechos de toda a Bíblia, um título e uma pergunta pra conversarem. Uma semana por tema ou um tema por dia; os temas ficam em `src/lib/themes.ts`.
+- **Outros planos:** Bíblia em 1 ano (AT + NT, ou em ordem), Novo Testamento, Evangelhos, Salmos, Provérbios em 1 mês, ou um livro por vez, escolhendo quantos capítulos por dia.
 - **Leitura de hoje:** cada um segue do ponto em que parou. Perder um dia não acumula.
 - **O jardim:** cada dia em que os dois leem nasce uma flor (margarida, tulipa, lavanda, rosinha, girassol, campânula); se só um leu, nasce um brotinho. Nada murcha se perderem um dia. O céu acompanha a hora (amanhecer, dia, pôr do sol, noite estrelada).
 - **A árvore (Salmo 1):** cresce com os dias lendo juntos: semente → broto → mudinha → arvorezinha → árvore → florida → com frutos → frondosa com passarinhos.

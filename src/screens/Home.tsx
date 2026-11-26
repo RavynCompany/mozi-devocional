@@ -4,7 +4,8 @@ import { FlowerSheet } from '../components/FlowerSheet'
 import { Garden } from '../components/Garden'
 import { NoteSheet } from '../components/NoteSheet'
 import { Progress, SyncBadge } from '../components/ui'
-import { chapterCount, fmtReading } from '../lib/bible'
+import { fmtReading, sizeLabel } from '../lib/bible'
+import { Ask, dayTheme, ThemeTag } from '../components/ThemeTag'
 import { dayKey, todayKey } from '../lib/dates'
 import { plots, skyNow, stageFor } from '../lib/garden'
 import { unlockedFor } from '../lib/letters'
@@ -106,7 +107,7 @@ export function Home() {
               <Progress value={(dates.size - stage.min) / (stage.next.min - stage.min)} />
               <span className="muted small">
                 {s > 1 ? `🔥 ${s} dias seguidos · ` : ''}
-                faltam {stage.next.min - dates.size} dia{stage.next.min - dates.size > 1 ? 's' : ''} juntos pra virar {stage.next.name.toLowerCase()}
+                {stage.next.min - dates.size > 1 ? `faltam ${stage.next.min - dates.size} dias` : "falta 1 dia"} juntos pra virar {stage.next.name.toLowerCase()}
               </span>
             </>
           ) : (
@@ -176,7 +177,10 @@ function TodayCard() {
     return (
       <section className="bookmark done">
         <span className="eyebrow">Sua leitura de hoje ✓</span>
-        <h2 className="ref">{todays.map((r) => fmtReading(plan.days[r.day_index])).join(' · ')}</h2>
+        <ThemeTag plan={plan} index={last.day_index} />
+        {dayTheme(plan, last.day_index) && <h3 className="day-title">{dayTheme(plan, last.day_index)!.title}</h3>}
+        <h2 className={`ref ${dayTheme(plan, last.day_index) ? 'sub' : ''}`}>{todays.map((r) => fmtReading(plan.days[r.day_index])).join(' · ')}</h2>
+        <Ask plan={plan} index={last.day_index} />
         {note ? (
           <button className="my-note" onClick={() => setNoteFor({ id: last.id, initial: note })}>“{note}”</button>
         ) : (
@@ -195,14 +199,16 @@ function TodayCard() {
   }
 
   const day = plan.days[next!]
-  const n = chapterCount(day)
+  const th = dayTheme(plan, next!)
   return (
     <section className="bookmark">
       <span className="eyebrow">Hoje · dia {next! + 1} de {plan.days.length}</span>
+      <ThemeTag plan={plan} index={next!} />
       <button className="ref-btn" onClick={() => go(`/dia/${next}`)}>
-        <h2 className="ref">{fmtReading(day)}</h2>
+        {th && <h3 className="day-title">{th.title}</h3>}
+        <h2 className={`ref ${th ? 'sub' : ''}`}>{fmtReading(day)}</h2>
       </button>
-      <p className="muted small">{n} capítulo{n > 1 ? 's' : ''} · abra na sua Bíblia 📖</p>
+      <p className="muted small">{sizeLabel(day)} · abra na sua Bíblia 📖</p>
       <button className="btn primary big" onClick={() => read(next!)}>Li, plantar semente 🌱</button>
       {sheet}
     </section>

@@ -4,6 +4,7 @@ import { fmtReading } from '../lib/bible'
 import { bothDone, nextDay, readSet } from '../lib/progress'
 import { go } from '../lib/router'
 import { TEMPLATE } from '../lib/plans'
+import { dayTheme } from '../components/ThemeTag'
 import { useApp } from '../state/AppContext'
 
 export function PlanScreen() {
@@ -42,16 +43,30 @@ export function PlanScreen() {
           </div>
 
           <div className="day-list">
-            {plan.days.map((d, i) => (
-              <button key={i} ref={i === next ? current : undefined} className={`day-row ${i === next ? 'current' : ''}`} onClick={() => go(`/dia/${i}`)}>
+            {plan.days.map((d, i) => {
+              const th = dayTheme(plan, i)
+              const newTheme = th && (i === 0 || plan.themes?.[i - 1]?.t !== th.t)
+              const weekly = plan.themes && plan.themes.length > 1 && plan.themes[0].t === plan.themes[1].t
+              return (
+              <div key={i} style={{ display: 'contents' }}>
+              {newTheme && weekly && (
+                <div className="theme-head" style={{ '--c': th.theme.color } as React.CSSProperties}>
+                  {th.theme.emoji} {th.theme.name} <span className="muted small">· {th.theme.motto}</span>
+                </div>
+              )}
+              <button ref={i === next ? current : undefined} className={`day-row ${i === next ? 'current' : ''}`} onClick={() => go(`/dia/${i}`)}>
                 <span className="day-n">{i + 1}</span>
-                <span className="day-ref">{fmtReading(d)}</span>
+                <span className="day-ref">
+                  {th ? <>{!weekly && `${th.theme.emoji} `}{th.title}<small>{fmtReading(d)}</small></> : fmtReading(d)}
+                </span>
                 <span className="dots">
                   <i className={`dot anna ${anna.has(i) ? 'on' : ''}`} />
                   <i className={`dot vini ${vini.has(i) ? 'on' : ''}`} />
                 </span>
               </button>
-            ))}
+              </div>
+              )
+            })}
           </div>
 
           <button className="link center-text" onClick={() => confirm('Pausar este plano? Vocês podem retomar depois.') && stopPlan(plan.id)}>Pausar este plano</button>

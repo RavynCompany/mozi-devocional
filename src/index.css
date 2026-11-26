@@ -457,3 +457,17 @@ button.card:active { transform: scale(.985); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 🌈 Temas */
+.theme-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-chip { padding: 8px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; background: var(--card-2); color: var(--muted); border: 1.5px solid transparent; }
+.theme-chip.on { background: color-mix(in srgb, var(--c) 35%, var(--card)); border-color: color-mix(in srgb, var(--c) 80%, #fff); color: var(--ink); }
+.segmented.two { grid-template-columns: 1fr 1fr; }
+.segmented.two button { font-size: 13px; padding: 10px 6px; }
+.theme-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; font-weight: 800; font-size: 13px; background: color-mix(in srgb, var(--c) 32%, var(--card)); }
+.day-title { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+.bookmark .ref.sub { font-size: 19px; font-family: 'Nunito', sans-serif; font-weight: 800; color: var(--muted); }
+.ask { padding: 10px 12px; border-radius: 16px; background: var(--card-2); display: flex; flex-direction: column; gap: 2px; }
+.ask .hand { font-size: 20px; color: var(--ink); }
+.theme-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-weight: 800; background: color-mix(in srgb, var(--c) 22%, var(--card)); border-bottom: 1px solid var(--line); }
+.day-row .day-ref small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }

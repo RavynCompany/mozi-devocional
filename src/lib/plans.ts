@@ -18,6 +18,7 @@ export interface Template {
 const ids = (t?: 'AT' | 'NT') => BOOKS.filter((b) => !t || b.testament === t).map((b) => b.id)
 
 export const TEMPLATES: Template[] = [
+  { id: 'temas', emoji: '🌈', name: 'Jornada de temas', desc: 'Oração, Sabedoria, Obediência, Fé… cada dia um trecho diferente da Bíblia sobre o tema, com uma pergunta pra conversarem.', books: () => [] },
   { id: 'ano-misto', emoji: '🌿', name: 'Bíblia em 1 ano (AT + NT)', desc: 'Todo dia um pedaço do Antigo e um do Novo Testamento. 365 dias.', books: () => ids('AT'), fixed: { days: 365 }, mix: { books: () => ids('NT'), pace: { days: 365 } } },
   { id: 'ano', emoji: '📖', name: 'Bíblia em 1 ano (em ordem)', desc: 'De Gênesis a Apocalipse, 3–4 capítulos por dia. 365 dias.', books: () => ids(), fixed: { days: 365 } },
   { id: 'nt', emoji: '✝️', name: 'Novo Testamento', desc: 'De Mateus a Apocalipse (260 capítulos).', books: () => ids('NT') },

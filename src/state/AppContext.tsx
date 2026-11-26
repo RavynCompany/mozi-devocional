@@ -25,7 +25,7 @@ interface Ctx {
   deleteLetter(id: string): Promise<void>
   /** Segura a comemoração enquanto uma janelinha está aberta */
   setHold(v: boolean): void
-  startPlan(p: Omit<Plan, 'id' | 'created_at' | 'active' | 'finished_at' | 'created_by'>): Promise<void>
+  startPlan(p: Omit<Plan, 'id' | 'created_at' | 'active' | 'finished_at' | 'created_by' | 'themes'> & { themes?: Plan['themes'] }): Promise<void>
   finishPlan(id: string): Promise<void>
   stopPlan(id: string): Promise<void>
   resumePlan(id: string): Promise<void>

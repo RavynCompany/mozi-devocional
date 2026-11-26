@@ -1,4 +1,5 @@
 import type { Passage } from './lib/bible'
+import type { DayTheme } from './lib/themes'
 
 export type ProfileId = 'anna' | 'vini'
 
@@ -15,6 +16,8 @@ export interface Plan {
   template: string
   /** Leituras de cada dia do plano */
   days: Passage[][]
+  /** Planos temáticos: tema, título e pergunta de cada dia */
+  themes?: DayTheme[] | null
   started_on: string
   finished_at: string | null
   /** Plano em andamento (só um por vez) */

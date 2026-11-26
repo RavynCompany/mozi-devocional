@@ -31,11 +31,12 @@ export const BOOKS: Book[] = [
 ]
 export const BOOK = Object.fromEntries(BOOKS.map((b) => [b.id, b])) as Record<string, Book>
 
-/** Um trecho: livro + capítulos de/até (ex.: João 3–4) */
-export type Passage = [book: string, from: number, to: number]
+/** Um trecho: livro + capítulos de/até (ex.: João 3–4), ou versículos (ex.: Tiago 1:2–8) */
+export type Passage = [book: string, from: number, to: number, v1?: number, v2?: number]
 
-export function fmtPassage([book, from, to]: Passage) {
+export function fmtPassage([book, from, to, v1, v2]: Passage) {
   const name = BOOK[book]?.name ?? book
+  if (v1 !== undefined) return `${name} ${from}:${v1}${v2 && v2 !== v1 ? `–${v2}` : ''}`
   if (BOOK[book]?.chapters === 1) return name
   return from === to ? `${name} ${from}` : `${name} ${from}–${to}`
 }
@@ -43,3 +44,10 @@ export function fmtPassage([book, from, to]: Passage) {
 export const fmtReading = (day: Passage[]) => day.map(fmtPassage).join(' · ')
 
 export const chapterCount = (day: Passage[]) => day.reduce((n, [, a, b]) => n + b - a + 1, 0)
+
+/** "2 capítulos" ou "1 trecho" (leituras temáticas) */
+export function sizeLabel(day: Passage[]) {
+  if (day.some((p) => p[3] !== undefined)) return day.length > 1 ? `${day.length} trechos` : '1 trecho'
+  const n = chapterCount(day)
+  return `${n} capítulo${n > 1 ? 's' : ''}`
+}

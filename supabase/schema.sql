@@ -113,3 +113,6 @@ drop policy if exists "casal: cartas" on public.letters;
 create policy "casal: cartas" on public.letters for all to authenticated
   using (public.my_profile() is not null) with check (public.my_profile() is not null);
 alter publication supabase_realtime add table public.letters;
+
+-- 🌈 Planos temáticos: tema, título e pergunta de cada dia
+alter table public.plans add column if not exists themes jsonb;
